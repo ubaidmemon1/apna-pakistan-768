@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pakistan Zindabad</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    :root {
+      --green-900: #064e3b;
+      --green-800: #065f46;
+      --green-700: #047857;
+      --green-600: #059669;
+      --mint-50: #f0fdf4;
+      --mint-100: #dcfce7;
+      --mint-200: #bbf7d0;
+      --text: #022e16;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(2, 8, 6, .08);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(to bottom, var(--mint-50), #e6fff2);
+      color: var(--text);
+      overflow-x: hidden;
+      scroll-behavior: smooth
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, var(--green-800), var(--green-700));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(4, 7, 1, .18)
+    }
+
+    /* .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px
+    } */
+
+    .brand {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: .3px;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    nav {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    nav a {
+      --active-bg: rgba(255, 255, 255, .12);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: transform .15s, .25s
+    }
+
+    nav a:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, .08)
+    }
+
+    #nav a.active {
+      background: var(--active-bg);
+      outline: 2px solid rgba(255, 255, 255, .22)
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 20px
+    }
+
+    section {
+      display: none;
+      animation: fade .45s ease-out
+    }
+
+    section.active {
+      display: block
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    h2 {
+      color: var(--green-900);
+      font-size: 1.7rem;
+      margin: .2rem 0 1rem;
+      padding-left: 12px;
+      border-left: 6px solid var(--green-700)
+    }
+
+    p.lead {
+      font-size: 1.05rem;
+      line-height: 1.7
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(4, 120, 87, .08), rgba(4, 120, 87, .04));
+      border-radius: 14px;
+      padding: 34px 20px;
+      text-align: center;
+      box-shadow: var(--shadow)
+    }
+
+    .hero img {
+      max-width: 230px;
+      display: block;
+      margin: 0 auto 16px;
+      animation: float 3s ease-in-out infinite
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 16px
+    }
+
+    .images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px
+    }
+
+    .images img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s
+    }
+
+    .images img:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 36px rgba(2, 8, 6, .18)
+    }
+
+    .timeline {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 14px
+    }
+
+    .timeline ul {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .timeline li {
+      position: relative;
+      padding: 10px 8px;
+      border-left: 3px solid #c7f0dc;
+      margin: 8px 0
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 14px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green-700)
+    }
+
+    .leaders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px
+    }
+
+    .leader {
+      background: #fff;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      padding: 12px
+    }
+
+    .leader img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px
+    }
+
+    .leader p {
+      font-weight: 800;
+      margin: 10px 0 0;
+      color: var(--green-900)
+    }
+
+    .anthem-btn,
+    .btn {
+      background: var(--green-700);
+      color: #fff;
+      border: 0;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer
+    }
+
+    .anthem-btn:hover,
+    .btn:hover {
+      background: var(--green-800)
+    }
+
+    form {
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow)
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      border: 2px solid #cfeee0;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: 0
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--green-700);
+      box-shadow: 0 6px 18px rgba(4, 120, 87, .12)
+    }
+
+    footer {
+      background: var(--green-800);
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+      margin-top: 28px
+    }
+
+    @media (max-width:740px) {
+      .brand {
+        font-size: 1.05rem
+      }
+
+      nav {
+        gap: 6px
+      }
+
+      nav a {
+        padding: 7px 9px
+      }
+
+      .leader img {
+        height: 210px
+      }
+
+      .hero img {
+        max-width: 200px
+      }
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .countdown {
+      font-size: 2rem;
+      font-weight: bold;
+      color: green;
+      animation: pulse 1.5s infinite;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+        <nav class="navbar navbar-expand-lg navbar-light " style="margin: top 0px;">
+  <div class="container-fluid">
+    <a style="color: white; margin-left: 50px;" class="navbar-brand" href="#Index"><img src="https://www.mrflag.com/wp-content/uploads/2018/11/Pakistan.png" style="
+             width: 50px; height:30px; float: left;" alt="">Pakistan
+        Zindabad 🇵🇰</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0" >
+        <li class="nav-item">
+          <a class="nav-link active" style="color: white;text-align: center;" aria-current="page" href="#Index">Index</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="#nav a.active" style="color: white; text-align: center" aria-current="page" href="#home">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="#nav a.active" style="color: white; text-align: center" href="#history">History</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="#nav a.active" style="color: white; text-align: center" href="#leaders">
+            Leaders
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="#nav a.active" style="color: white; text-align: center" href="#forces">Forces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="#nav a.active" style="color: white; text-align: center" href="#gallery">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="#nav a.active" style="color: white; text-align: center" 
+          href="#contact">Contact</a>
+        </li>
+      </ul>
+      <form class="d-flex">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav> 
+    </div>
+  </header>
+  <main>
+    <!-- Index -->
+    <section id="Index" class="bg-light text-center bg-success">
+      <div class="container text-center" style="width: 300px;margin: auto;">
+        <div class="row">
+          <div class="col text-center">
+            <h1 class="fw-bold">Welcome to Pakistan</h1>
+            <p class="lead">Land of Culture, History, and Beauty</p>
+            <div class="countdown" id="timer"></div>
+            <p class="mt-3">Countdown to Next Independence Day</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section id="home" class="active" aria-labelledby="home-title">
+      <div class="hero">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Flag_of_Pakistan.svg" alt="Flag of Pakistan" />
+        <h2 id="home-title">Welcome to Independence Day Website</h2>
+        <p class="lead">Celebrate Pakistan — its history, leaders, and defenders. Learn, remember, and honor. 🇵🇰</p>
+        <button class="anthem-btn" onclick="toggleAnthem()">▶ Play / ⏸ Pause National Anthem</button>
+        <audio id="anthem"
+          src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Pakistan_national_anthem.ogg"></audio>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" aria-labelledby="history-title">
+      <h2 id="history-title">History of Pakistan</h2>
+      <p class="lead">The idea of a separate Muslim nation took shape over decades. Iqbal's vision and Jinnah's
+        leadership led to independence on <strong>14 August 1947</strong>.</p>
+
+      <div class="timeline">
+        <ul>
+          <li><strong>1906</strong> — All-India Muslim League founded in Dhaka.</li>
+          <li><strong>1930</strong> — Iqbal's Allahabad Address imagines a homeland.</li>
+          <li><strong>1940</strong> — Lahore Resolution sets the political course.</li>
+          <li><strong>1947</strong> — Independence; Pakistan is born.</li>
+          <li><strong>1956</strong> — First constitution; Islamic Republic of Pakistan.</li>
+          <li><strong>1971</strong> — Separation of East Pakistan; rebuilding begins.</li>
+          <li><strong>1998</strong> — Nuclear tests; declared nuclear state.</li>
+          <li><strong>Today</strong> — Progress in tech, sports, culture, cooperation.</li>
+        </ul>
+      </div>
+
+      <h3 style="margin-top:16px">Historic images</h3>
+      <div class="images" role="list">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Minar_e_Pakistan_night_image.jpg/640px-Minar_e_Pakistan_night_image.jpg"
+          alt="Minar-e-Pakistan at night" />
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Jinnah_Mausoleum.JPG/1200px-Jinnah_Mausoleum.JPG"
+          alt="Mazar-e-Quaid in Karachi" />
+        <img src="https://ecp.gov.pk/storage/uploads/Up0pQYfGxduON9LLbeFxQlcnTFaBoCn9cRnHBh9R.png"
+          alt="Quaid-e-Azam Muhammad Ali Jinnah" />
+      </div>
+    </section>
+
+    <!-- LEADERS -->
+    <section id="leaders" aria-labelledby="leaders-title">
+      <h2 id="leaders-title">Our Great Leaders</h2>
+      <p class="lead">Founders and thinkers who shaped the nation.</p>
+      <div class="leaders">
+        <article class="leader" aria-label="Quaid-e-Azam Muhammad Ali Jinnah">
+          <img src="https://i.brecorder.com/primary/2024/12/676b50bfe3faf.jpg" alt="Muhammad Ali Jinnah portrait" />
+          <p>Quaid-e-Azam Muhammad Ali Jinnah<br><small style="font-weight:600;color:#2d6b4a">(1876–1948) — Founder of
+              Pakistan</small></p>
+        </article>
+        <article class="leader" aria-label="Allama Iqbal">
+          <img
+            src="https://media.licdn.com/dms/image/v2/D4D12AQE24YThL_-TvA/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1699512547368?e=2147483647&v=beta&t=q9LylfefYUhO-NoWM16sDJOeMG8A32TIkReQR16a4Ao"
+            alt="Allama Iqbal portrait" />
+          <p>Allama Iqbal<br><small style="font-weight:600;color:#2d6b4a">(1877–1938) — Poet & Philosopher</small></p>
+        </article>
+        <article class="leader" aria-label="All-India Muslim League 1940">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/All_India_Muslim_League_Working_Committee_Lahore_1940.jpg/640px-All_India_Muslim_League_Working_Committee_Lahore_1940.jpg"
+            alt="Muslim League Working Committee 1940" />
+          <p>All-India Muslim League<br><small style="font-weight:600;color:#2d6b4a">(1906) — Political base of the
+              movement</small></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORCES -->
+    <section id="forces" aria-labelledby="forces-title">
+      <h2 id="forces-title">Pakistan Armed Forces</h2>
+      <p class="lead">Guarding the nation, supporting relief, and contributing to peacekeeping.</p>
+      <div class="images">
+        <img src="https://www.pakistantoday.com.pk/wp-content/uploads/2025/03/Screenshot-2025-03-20-162503-696x464.png"
+          alt="Pakistan Day military parade" />
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaxJdr0PkqVGhiwMW4Qw21BxwRmkWd9nUPyA&s"
+          alt="Pakistan Air Force F-16" />
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Pakisan_First_-_Pakistan_Navy_sailors_at_the_tomb_of_Quaid_e_Azam.jpg/250px-Pakisan_First_-_Pakistan_Navy_sailors_at_the_tomb_of_Quaid_e_Azam.jpg"
+          alt="Pakistan Navy sailors" />
+      </div>
+      <p style="margin-top:10px"><strong>Roles:</strong> Border security, disaster relief, support to civil authorities,
+        peacekeeping, and safeguarding maritime trade.</p>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Beautiful Pakistan — Gallery</h2>
+      <div class="images">
+        <img
+          src="https://www.pakistantravelguide.pk/wp-content/uploads/2016/11/saif-ul-malook.png"
+          alt="Lake Saif ul Malook" />
+        <img
+          src="https://visitlahore.com/wp-content/uploads/2020/03/Attractions-banner-2.1.jpg"
+          alt="Badshahi Mosque Lahore" />
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpO9zRUe6C0z8h33N2Hsy4MdMhpI24OnJQCA&s"
+          alt="Faisal Mosque Islamabad" />
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHFXQVD7-pKz6szhIOFe9gPqPrrV7Tq17ypg&s"
+          alt="K2 mountain" />
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO1f0UD30Ng2Pg0vWFc0JW2Z0iaCXgKTWKiw&s"
+          alt="Clifton Beach Karachi" />
+        <img
+          src="https://historypak.com/wp-content/uploads/2013/07/neelum-valley-45jpg.jpg"
+          alt="Neelum Valley Kashmir" />
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact Us</h2>
+      <p class="lead">This is a static form (no backend). Replace with your email/server to enable submissions.</p>
+      <form onsubmit="event.preventDefault(); alert('Thanks — message sending is not configured in this demo.');">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button class="btn" type="submit"><a href="https://wa.me/923183429964?text=Hello%20I%20want%20to%20contact%20you" 
+     class="btn btn-success btn-lg d-flex align-items-center shadow-lg rounded-pill px-4" 
+     target="_blank">
+    <i class="fab fa-whatsapp fa-lg me-2"></i>Send Message
+  </a></button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="justify-content:center">© 2025 Pakistan Zindabad — Made with ❤</div>
+  </footer>
+
+  <script>
+    // Simple SPA-like router using hash + active classes
+    const sections = Array.from(document.querySelectorAll('main section'));
+    const navLinks = Array.from(document.querySelectorAll('header nav a'));
+
+    function activate(page) {
+      sections.forEach(s => s.classList.toggle('active', s.id === page));
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.page === page));
+      // scroll to top for mobile UX
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleHash() {
+      const page = location.hash.replace('#', '') || 'home';
+      const exists = sections.some(s => s.id === page);
+      activate(exists ? page : 'home');
+    }
+
+    window.addEventListener('hashchange', handleHash);
+    // init
+    handleHash();
+
+    // Allow clicking nav without full page reload
+    navLinks.forEach(a => a.addEventListener('click', e => {
+      const target = a.getAttribute('href');
+      if (target && target.startsWith('#')) {
+        // let hashchange drive the UI
+      }
+    }));
+
+    // Anthem play/pause
+    function toggleAnthem() {
+      const a = document.getElementById('anthem');
+      if (!a) return;
+      if (a.paused) {
+        a.play().catch(() => alert('Autoplay blocked — tap again to play.'));
+      } else { a.pause(); }
+    }
+  </script>
+  <!-- Countdown Timer Script -->
+  <script>
+    function updateTimer() {
+      let now = new Date();
+      let year = now.getFullYear();
+      let target = new Date(`August 14, ${year} 00:00:00`);
+      if (now > target) {
+        target = new Date(`August 14, ${year + 1} 00:00:00`);
+      }
+      let diff = target - now;
+
+      let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      let minutes = Math.floor((diff / (1000 * 60)) % 60);
+      let seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("timer").innerText =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+  </script>
+
+</body>
+
+</html>
